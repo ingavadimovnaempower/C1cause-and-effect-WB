@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 9 (IT &amp; Computing English): Cause and Effect — Protected Autograding Workbook (Stages 1–4)</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.55;
+    margin: 0;
+    padding: 20px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 32px 36px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+  .top-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  .top-stats {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .score-pill { background: #2563eb; }
+  .timer-pill { background: #047857; }
+  .timer-pill.low { background: #d97706; }
+  .timer-pill.expired { background: #dc2626; }
+  .tab-pill { background: #334155; }
+  .tab-pill.warn { background: #dc2626; }
+
+  .student-bar {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+  .student-bar label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h1 {
+    color: #0f172a;
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+  }
+  .subtitle {
+    color: #475569;
+    font-size: 0.98rem;
+    margin: 0 0 20px 0;
+  }
+  h2 {
+    color: #1e3a8a;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 6px;
+    margin: 32px 0 14px 0;
+  }
+  h3 {
+    color: #1e40af;
+    font-size: 1.08rem;
+    margin: 20px 0 8px 0;
+  }
+  .ref-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+  }
+  .reading-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0 18px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  input[type="text"], select, textarea {
+    font-family: inherit;
+    font-size: 0.94rem;
+    padding: 7px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #0f172a;
+    user-select: text;
+    -webkit-user-select: text;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+  }
+  input:disabled, select:disabled, textarea:disabled {
+    background-color: #e2e8f0 !important;
+    color: #64748b !important;
+    cursor: not-allowed;
+  }
+  .valid {
+    border-color: #10b981 !important;
+    background-color: #ecfdf5 !important;
+  }
+  .invalid {
+    border-color: #ef4444 !important;
+    background-color: #fef2f2 !important;
+  }
+  .feedback {
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .feedback.ok { color: #047857; }
+  .feedback.err { color: #b91c1c; }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .match-row span { flex: 1; }
+  .match-row select { flex: 1.1; }
+  .transform-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .debt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .stage4-card {
+    background: #f8fafc;
+    border: 2px solid #93c5fd;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 14px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .field-group { margin-bottom: 14px; }
+  .field-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.94rem;
+  }
+  button {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-top: 8px;
+  }
+  button:hover { background-color: #1d4ed8; }
+  button.secondary {
+    background-color: #e2e8f0;
+    color: #334155;
+  }
+  button.secondary:hover { background-color: #cbd5e1; }
+  button.export-btn {
+    background-color: #059669;
+    font-size: 1rem;
+    padding: 12px 22px;
+  }
+  button.export-btn:hover { background-color: #047857; }
+  .banner {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .banner.pass { display: block; background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .banner.warn { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  #lock-banner {
+    display: none;
+    background: #fef2f2;
+    border: 2px solid #ef4444;
+    color: #991b1b;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .export-panel {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: #ecfdf5;
+    border: 2px solid #6ee7b7;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .vocab-aid {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 28px;
+    font-size: 0.92rem;
+  }
+  .c-cause { color: #1d4ed8; font-weight: 600; }
+  .c-mark { color: #b45309; font-weight: 700; }
+  .c-eff { color: #047857; font-weight: 600; }
+</style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="container">
+  <div class="top-bar">
+    <span>Unit 9: Cause and Effect — Protected Workbook</span>
+    <div class="top-stats">
+      <span class="pill timer-pill" id="timer-pill">Time Left: <span id="timer-display">45:00</span></span>
+      <span class="pill score-pill">Score: <span id="total-score">0</span> / 33</span>
+      <span class="pill tab-pill" id="tab-pill">Tab Switches: <span id="tab-count">0</span></span>
+    </div>
+  </div>
+
+  <div id="lock-banner">
+    Time Expired! All exercise inputs have been locked. Please enter your name (if not already entered) and click "Download Completed Work (.txt)" at the bottom to submit your work.
+  </div>
+
+  <h1>Unit 9 (IT &amp; Computing English): Cause and Effect</h1>
+  <p class="subtitle">Upper-Intermediate / C1 Technical Writing Practice (Stages 1–4)</p>
+
+  <div class="student-bar">
+    <label>Student Name: <input type="text" id="student-name" size="26" placeholder="Full Name"></label>
+    <label>Group / Section: <input type="text" id="student-group" size="18" placeholder="e.g., CS-301"></label>
+  </div>
+
+  <div class="ref-box">
+    <strong>1. Cause &amp; Effect in Computing &amp; Technical Writing</strong><br>
+    Root Cause: <em>bug, traffic spike, hardware fault</em> &rarr; System Event / State Change &rarr; Impact / Consequence: <em>latency, crash, downtime</em>
+    <ul>
+      <li>High CPU utilization <strong>triggers</strong> thermal throttling.</li>
+      <li>API traffic surged unexpectedly. <strong>Consequently,</strong> response latency increased.</li>
+      <li>The database timeouts were primarily <strong>due to / attributable to</strong> an unindexed query.</li>
+    </ul>
+    <strong>Sentence Order:</strong> 1) <strong>X</strong> (cause) &rarr; <em>triggers / causes / leads to</em> (active) &rarr; <strong>Y</strong> (effect) &nbsp;|&nbsp; 2) <strong>Y</strong> (effect) &rarr; <em>is caused by / is due to</em> (passive) &rarr; <strong>X</strong> (cause).
+  </div>
+
+  <!-- STAGE 1 EXERCISE 1 -->
+  <h2>Stage 1 — Exercise 1: Match the Technical Statements (6 pts)</h2>
+  <p>Join the 6 technical premises on the left with the logical endings from the options on the right (graded instantly):</p>
+
+  <div id="s1-ex1">
+    <div class="match-row">
+      <span>1. The API key grants full admin access; therefore . . .</span>
+      <select class="lockable" data-sec="s1_ex1" data-idx="0">
+        <option value="">-- Select ending --</option>
+        <option value="a">a. incoming traffic surged suddenly.</option>
+        <option value="b">b. it was poorly encrypted.</option>
+        <option value="c">c. slow query response times.</option>
+        <option value="d">d. it must be stored securely in environment variables.</option>
+        <option value="e">e. the database was indexed properly.</option>
+        <option value="f">f. a sudden surge in incoming traffic.</option>
+        <option value="g">g. a major data breach.</option>
+        <option value="h">h. it was trained on a clean, balanced dataset.</option>
+        <option value="i">i. was to exhaust all available system memory.</option>
+      </select>
+    </div>
+    <div class="match-row">
+      <span>2. The effect of the infinite loop in the script . . .</span>
+      <select class="lockable" data-sec="s1_ex1" data-idx="1">
+        <option value="">-- Select ending --</option>
+        <option value="a">a. incoming traffic surged suddenly.</option>
+        <option value="b">b. it was poorly encrypted.</option>
+        <option value="c">c. slow query response times.</option>
+        <option value="d">d. it must be stored securely in environment variables.</option>
+        <option value="e">e. the database was indexed properly.</option>
+        <option value="f">f. a sudden surge in incoming traffic.</option>
+        <option value="g">g. a major data breach.</option>
+        <option value="h">h. it was trained on a clean, balanced dataset.</option>
+        <option value="i">i. was to exhaust all available system memory.</option>
+      </select>
+    </div>
+    <div class="match-row">
+      <span>3. Poorly encrypted user passwords caused . . .</span>
+      <select class="lockable" data-sec="s1_ex1" data-idx="2">
+        <option value="">-- Select ending --</option>
+        <option value="a">a. incoming traffic surged suddenly.</option>
+        <option value="b">b. it was poorly encrypted.</option>
+        <option value="c">c. slow query response times.</option>
+        <option value="d">d. it must be stored securely in environment variables.</option>
+        <option value="e">e. the database was indexed properly.</option>
+        <option value="f">f. a sudden surge in incoming traffic.</option>
+        <option value="g">g. a major data breach.</option>
+        <option value="h">h. it was trained on a clean, balanced dataset.</option>
+        <option value="i">i. was to exhaust all available system memory.</option>
+      </select>
+    </div>
+    <div class="match-row">
+      <span>4. The server outage occurred because of . . .</span>
+      <select class="lockable" data-sec="s1_ex1" data-idx="3">
+        <option value="">-- Select ending --</option>
+        <option value="a">a. incoming traffic surged suddenly.</option>
+        <option value="b">b. it was poorly encrypted.</option>
+        <option value="c">c. slow query response times.</option>
+        <option value="d">d. it must be stored securely in environment variables.</option>
+        <option value="e">e. the database was indexed properly.</option>
+        <option value="f">f. a sudden surge in incoming traffic.</option>
+        <option value="g">g. a major data breach.</option>
+        <option value="h">h. it was trained on a clean, balanced dataset.</option>
+        <option value="i">i. was to exhaust all available system memory.</option>
+      </select>
+    </div>
+    <div class="match-row">
+      <span>5. The model achieved high accuracy since . . .</span>
+      <select class="lockable" data-sec="s1_ex1" data-idx="4">
+        <option value="">-- Select ending --</option>
+        <option value="a">a. incoming traffic surged suddenly.</option>
+        <option value="b">b. it was poorly encrypted.</option>
+        <option value="c">c. slow query response times.</option>
+        <option value="d">d. it must be stored securely in environment variables.</option>
+        <option value="e">e. the database was indexed properly.</option>
+        <option value="f">f. a sudden surge in incoming traffic.</option>
+        <option value="g">g. a major data breach.</option>
+        <option value="h">h. it was trained on a clean, balanced dataset.</option>
+        <option value="i">i. was to exhaust all available system memory.</option>
+      </select>
+    </div>
+    <div class="match-row">
+      <span>6. Unindexed database tables often result in . . .</span>
+      <select class="lockable" data-sec="s1_ex1" data-idx="5">
+        <option value="">-- Select ending --</option>
+        <option value="a">a. incoming traffic surged suddenly.</option>
+        <option value="b">b. it was poorly encrypted.</option>
+        <option value="c">c. slow query response times.</option>
+        <option value="d">d. it must be stored securely in environment variables.</option>
+        <option value="e">e. the database was indexed properly.</option>
+        <option value="f">f. a sudden surge in incoming traffic.</option>
+        <option value="g">g. a major data breach.</option>
+        <option value="h">h. it was trained on a clean, balanced dataset.</option>
+        <option value="i">i. was to exhaust all available system memory.</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" class="secondary lockable-btn" onclick="resetSection('#s1-ex1', 'fb-s1-ex1')">Reset Exercise 1</button>
+  <div id="fb-s1-ex1" class="banner"></div>
+
+  <!-- STAGE 1 EXERCISE 2 -->
+  <h2>Stage 1 — Exercise 2: Sentence Transformation (10 pts)</h2>
+  <p>Using the facts from Exercise 1, rewrite each statement. Write an appropriate cause-effect connective or verb marker in the first box and complete the phrase/clause in the second box (graded automatically as you type):</p>
+  <p><strong>Example:</strong> <em>An expired SSL certificate</em> [ <strong>caused</strong> ] <em>the connection error</em>.</p>
+
+  <div id="s1-ex2">
+    <div class="transform-item">
+      <strong>a.</strong> <input type="text" class="lockable" data-sec="s1_ex2" data-idx="0" size="14" placeholder="connective"> it was trained on a clean dataset, <input type="text" class="lockable" data-sec="s1_ex2" data-idx="1" size="34" placeholder="effect clause">.
+    </div>
+    <div class="transform-item">
+      <strong>b.</strong> Slow query response times are often <input type="text" class="lockable" data-sec="s1_ex2" data-idx="2" size="18" placeholder="passive marker"> <input type="text" class="lockable" data-sec="s1_ex2" data-idx="3" size="28" placeholder="cause">.
+    </div>
+    <div class="transform-item">
+      <strong>c.</strong> The major data breach was <input type="text" class="lockable" data-sec="s1_ex2" data-idx="4" size="18" placeholder="passive marker"> <input type="text" class="lockable" data-sec="s1_ex2" data-idx="5" size="30" placeholder="cause">.
+    </div>
+    <div class="transform-item">
+      <strong>d.</strong> All available system memory was exhausted <input type="text" class="lockable" data-sec="s1_ex2" data-idx="6" size="16" placeholder="preposition"> <input type="text" class="lockable" data-sec="s1_ex2" data-idx="7" size="30" placeholder="cause">.
+    </div>
+    <div class="transform-item">
+      <strong>e.</strong> The API key must be stored securely <input type="text" class="lockable" data-sec="s1_ex2" data-idx="8" size="14" placeholder="connective"> <input type="text" class="lockable" data-sec="s1_ex2" data-idx="9" size="28" placeholder="cause clause">.
+    </div>
+  </div>
+  <button type="button" class="secondary lockable-btn" onclick="resetSection('#s1-ex2', 'fb-s1-ex2')">Reset Exercise 2</button>
+  <div id="fb-s1-ex2" class="banner"></div>
+
+  <!-- STAGE 2 EXERCISE 1 -->
+  <h2>Stage 2 — Exercise 1: Identifying System Cascades (Cloud Infrastructure) (11 pts)</h2>
+  <div class="reading-box">
+    <strong>The Impact of Exponential Data Growth on Cloud Infrastructure</strong>
+    <p>Over the past decade, global data generation has grown exponentially. This has had a number of significant effects on modern computing infrastructure. Since the rise of real-time streaming and AI workloads, data center energy consumption has been increasing rapidly. For example, global data center electricity demand has doubled in less than ten years. Secondly, higher compute loads have been causing processor heat output to rise across server racks. In high-density clusters, for instance, traditional air cooling has become insufficient.</p>
+    <p>As a result of this, cooling architectures have also been changing. In many hyperscale facilities, operators have shifted from air cooling to direct-to-chip liquid cooling. In the same way, edge servers are being deployed closer to end users to reduce network congestion.</p>
+    <p>Software engineering practices have also been affected: development teams are increasingly adopting microservices and serverless architectures. Since 2020, containerization has become the standard deployment model, and engineers have moved monolithic applications to distributed cloud platforms.</p>
+    <p style="margin-bottom:0;">Finally, cybersecurity vulnerabilities have been rising at an accelerating rate, largely due to the expansion of connected IoT devices. In the last few years, automated botnet attacks have increased sharply, forcing organizations to adopt zero-trust security models.</p>
+  </div>
+
+  <p>Complete <strong>Table 1: Infrastructure Cascades</strong> from the text above (include only the first <em>e.g.</em> where more than one is given):</p>
+  <table id="s2-ex1">
+    <thead>
+      <tr>
+        <th style="width:6%;">Row</th>
+        <th style="width:28%;">Cause</th>
+        <th style="width:22%;">Connective or Marker</th>
+        <th style="width:44%;">Effect</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>Global data generation has grown exponentially</td>
+        <td>(significant) effects</td>
+        <td>data center energy consumption has been increasing rapidly, <em>e.g.</em> electricity demand has doubled in less than ten years</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="0" placeholder="Cause..."></textarea></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="1" placeholder="Marker..."></textarea></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="2" placeholder="Effect + first e.g...."></textarea></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="3" placeholder="Cause..."></textarea></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="4" placeholder="Marker..."></textarea></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="5" placeholder="Effect + first e.g...."></textarea></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>(infrastructure &amp; scaling demands)</td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="6" placeholder="Marker..."></textarea></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="7" placeholder="Effect + first e.g...."></textarea></td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="8" placeholder="Cause..."></textarea></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="9" placeholder="Marker..."></textarea></td>
+        <td><textarea rows="2" class="lockable" data-sec="s2_ex1" data-idx="10" placeholder="Effect + first e.g...."></textarea></td>
+      </tr>
+    </tbody>
+  </table>
+  <button type="button" class="secondary lockable-btn" onclick="resetSection('#s2-ex1', 'fb-s2-ex1')">Reset Table 1</button>
+  <div id="fb-s2-ex1" class="banner"></div>
+
+  <!-- STAGE 2 EXERCISE 2 -->
+  <h2>Stage 2 — Exercise 2: Production Outages in a SaaS Platform (2025) (6 pts)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Root Causes of Service Incidents</th>
+        <th>Number of Incidents (2025)</th>
+        <th>Percentage Rise (+) / Fall (&minus;) vs. 2024</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1</strong> Unvalidated configuration deployments</td><td>593</td><td>+12%</td></tr>
+      <tr><td><strong>2</strong> Expired API keys and TLS certificates</td><td>402</td><td>+7%</td></tr>
+      <tr><td><strong>3</strong> Third-party payment gateway timeouts</td><td>231</td><td>&minus;3%</td></tr>
+      <tr><td><strong>4</strong> Unhandled memory leaks in microservices</td><td>312</td><td>+40%</td></tr>
+      <tr><td><strong>5</strong> Database connection pool exhaustion</td><td>173</td><td>&minus;10%</td></tr>
+      <tr><td><strong>6</strong> DNS propagation misconfigurations</td><td>96</td><td>&minus;20%</td></tr>
+    </tbody>
+  </table>
+
+  <div id="s2-ex2" style="line-height: 2.15;">
+    Firstly, unvalidated configuration deployments <strong>(1)</strong> <input type="text" class="lockable" data-sec="s2_ex2" data-idx="0" size="16" placeholder="(1)"> 593 incidents in 2025. Secondly, <strong>(2)</strong> <input type="text" class="lockable" data-sec="s2_ex2" data-idx="1" size="14" placeholder="(2)"> API keys and TLS certificates expired without automated renewal, 402 outages occurred. Next, although there was a 3% decrease in third-party payment gateway timeouts, there were still 231 incidents <strong>(3)</strong> <input type="text" class="lockable" data-sec="s2_ex2" data-idx="2" size="16" placeholder="(3)"> this external dependency. In 2025, 40% more services than in 2024 suffered from unhandled memory leaks; <strong>(4)</strong> <input type="text" class="lockable" data-sec="s2_ex2" data-idx="3" size="16" placeholder="(4)"> there were 312 service crashes. In fifth place came database connection pool exhaustion: this bottleneck <strong>(5)</strong> <input type="text" class="lockable" data-sec="s2_ex2" data-idx="4" size="16" placeholder="(5)"> 173 incidents. Finally, there was a 20% fall in DNS misconfigurations; however, they were still the <strong>(6)</strong> <input type="text" class="lockable" data-sec="s2_ex2" data-idx="5" size="16" placeholder="(6)"> 96 outages.
+  </div>
+  <button type="button" class="secondary lockable-btn" onclick="resetSection('#s2-ex2', 'fb-s2-ex2')">Reset Exercise 2</button>
+  <div id="fb-s2-ex2" class="banner"></div>
+
+  <!-- STAGE 2 EXERCISE 3 -->
+  <h2>Stage 2 — Exercise 3: Incident Report Writing (Table 3: 2026 Security Incidents)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Primary Security Incident Causes</th>
+        <th>Number of Incidents (2026)</th>
+        <th>Percentage Rise (+) / Fall (&minus;) vs. 2025</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1</strong> Phishing emails targeting employee credentials</td><td>347</td><td>+7%</td></tr>
+      <tr><td><strong>2</strong> Unpatched open-source dependencies</td><td>304</td><td>+10%</td></tr>
+      <tr><td><strong>3</strong> Misconfigured cloud storage permissions</td><td>169</td><td>&minus;8%</td></tr>
+      <tr><td><strong>4</strong> Weak passwords without multi-factor authentication</td><td>113</td><td>&minus;5%</td></tr>
+      <tr><td><strong>5</strong> Automated DDoS traffic floods</td><td>190</td><td>+12%</td></tr>
+    </tbody>
+  </table>
+  <p>Write a short technical summary of Table 3 in a similar style to Exercise 2 using varied cause-effect connectives:</p>
+  <textarea id="s2-ex3-text" class="lockable" rows="5" placeholder="Write your 2026 security incident summary here..."></textarea>
+  <div id="fb-s2-ex3" class="feedback">Words: 0 | Cause-effect connectives detected: none yet</div>
+
+  <!-- STAGE 3 -->
+  <h2>Stage 3 — Complex Systems &amp; Feedback Loops in IT</h2>
+  <p><strong>TECHNICAL DEBT IN SOFTWARE ENGINEERING</strong> <em>(The accumulation of suboptimal code and architecture decisions)</em></p>
+  <div class="debt-grid">
+    <div>
+      <strong>COMMON CAUSES</strong>
+      <ul>
+        <li>unrealistic release deadlines</li>
+        <li>lack of automated unit &amp; integration tests</li>
+        <li>poorly written or missing documentation</li>
+        <li>frequent changes in project requirements</li>
+        <li>hardcoded configuration values</li>
+        <li>legacy dependencies &amp; outdated frameworks</li>
+        <li>insufficient code reviews</li>
+        <li>developer turnover</li>
+      </ul>
+    </div>
+    <div>
+      <strong>COMMON EFFECTS (increased or degraded...)</strong>
+      <ul>
+        <li>slower feature delivery</li>
+        <li>frequent production bugs &amp; regressions</li>
+        <li>higher maintenance &amp; refactoring costs</li>
+        <li>system downtime &amp; poor scalability</li>
+        <li>security vulnerabilities</li>
+        <li>longer onboarding time for new engineers</li>
+        <li>developer burnout</li>
+      </ul>
+    </div>
+  </div>
+  <p><strong>Feedback Loop Note:</strong> Causes often have multiple effects and can form a circular loop, <em>e.g.</em> tight deadlines &rarr; skipped tests &rarr; more production bugs &rarr; time spent fixing bugs &rarr; even tighter deadlines for new features.</p>
+
+  <p><strong>Task 1 &amp; 2 (Technical Debt Analysis):</strong> Write one or two clear paragraphs defining technical debt and explaining its main causes, its effects on software teams, and how it can create a self-reinforcing cycle:</p>
+  <textarea id="s3-task1-text" class="lockable" rows="5" placeholder="Write your technical debt analysis here..."></textarea>
+  <div id="fb-s3-task1" class="feedback">Words: 0 | Cause-effect connectives detected: none yet</div>
+
+  <p style="margin-top:14px;"><strong>Task 3 (Your Own IT Specialization):</strong> Briefly describe a cause-and-effect relationship in your own area of computing (e.g., machine learning overfitting, database indexing, network latency, cache invalidation, or UI/UX performance):</p>
+  <textarea id="s3-task3-text" class="lockable" rows="4" placeholder="Write your specialization example here..."></textarea>
+  <div id="fb-s3-task3" class="feedback">Words: 0 | Cause-effect connectives detected: none yet</div>
+
+  <!-- STAGE 4 -->
+  <h2>Stage 4 — Live Audio Analysis &amp; Structural Transformation</h2>
+  <div class="stage4-card">
+    <span class="badge">Stage 4 &bull; Live Audio Activity</span>
+    <p style="margin-top:4px;">Listen to your instructor's live audio briefing (played twice). External pasting is disabled.</p>
+
+    <h3>Task 1: Live Audio Briefing (Note-Taking)</h3>
+    <p>Record the core events from the audio in concise notes below:</p>
+
+    <div class="field-group">
+      <label for="s4-note-trigger"><strong>1. Initial Trigger</strong> (What started the chain of events?):</label>
+      <textarea id="s4-note-trigger" class="lockable" rows="2" placeholder="Type your note here..."></textarea>
+      <div id="fb-s4-note-trigger" class="feedback"></div>
+    </div>
+
+    <div class="field-group">
+      <label for="s4-note-effect"><strong>2. Primary System / Workflow Effect</strong> (What happened immediately as a result?):</label>
+      <textarea id="s4-note-effect" class="lockable" rows="2" placeholder="Type your note here..."></textarea>
+      <div id="fb-s4-note-effect" class="feedback"></div>
+    </div>
+
+    <div class="field-group">
+      <label for="s4-note-loop"><strong>3. Feedback Loop</strong> (What secondary reaction made the problem even worse?):</label>
+      <textarea id="s4-note-loop" class="lockable" rows="2" placeholder="Type your note here..."></textarea>
+      <div id="fb-s4-note-loop" class="feedback"></div>
+    </div>
+
+    <hr style="border:0; border-top:1px solid #cbd5e1; margin:20px 0;">
+
+    <h3>Task 2: Sentence Transformation</h3>
+    <p>Using <strong>only the facts you recorded in Task 1</strong>, write <strong>three complete sentences</strong>. Use the required grammatical structure for each sentence:</p>
+
+    <div class="field-group">
+      <label for="s4-sent-1"><strong>1. Effect-First Structure</strong> &mdash; Start with the result, then introduce the cause using a passive verb or preposition (<em>was caused by, were caused by, was attributable to, were attributable to, due to, because of</em>):</label>
+      <textarea id="s4-sent-1" class="lockable" rows="2" placeholder="Example structure: [Effect] was attributable to [Cause]..."></textarea>
+      <div id="fb-s4-sent-1" class="feedback"></div>
+    </div>
+
+    <div class="field-group">
+      <label for="s4-sent-2"><strong>2. Cause-First with Transition</strong> &mdash; State the cause first, followed by a semicolon or period and a transition adverb (<em>consequently, therefore, as a result, thus, hence</em>):</label>
+      <textarea id="s4-sent-2" class="lockable" rows="2" placeholder="Example structure: [Cause]; consequently, [Effect]..."></textarea>
+      <div id="fb-s4-sent-2" class="feedback"></div>
+    </div>
+
+    <div class="field-group">
+      <label for="s4-sent-3"><strong>3. Active Causal Verb</strong> &mdash; Connect an action directly to its outcome using an active causal verb (<em>led to, leads to, resulted in, results in, triggered, triggers, caused, causes</em>):</label>
+      <textarea id="s4-sent-3" class="lockable" rows="2" placeholder="Example structure: [Cause] resulted in [Effect]..."></textarea>
+      <div id="fb-s4-sent-3" class="feedback"></div>
+    </div>
+
+    <button type="button" class="secondary lockable-btn" onclick="resetStage4()">Clear Stage 4</button>
+    <div id="s4-banner" class="banner"></div>
+  </div>
+
+  <!-- EXPORT PANEL -->
+  <div class="export-panel">
+    <div>
+      <strong style="font-size:1.05rem; color:#065f46;">Finished Your Workbook?</strong><br>
+      <span style="font-size:0.9rem; color:#047857;">Download a timestamped report of all your answers, scores, remaining time, and tab-switch log to submit to your instructor.</span>
+    </div>
+    <button type="button" class="export-btn" onclick="exportSubmission()">Download Completed Work (.txt)</button>
+  </div>
+
+  <!-- VOCABULARY AID -->
+  <div class="vocab-aid">
+    <strong>Structure &amp; Vocabulary Aid (Upper-Intermediate / C1 Technical Reference)</strong><br>
+    <span style="font-size:0.85rem;">Color key: <span class="c-cause">Cause</span> &nbsp;|&nbsp; <span class="c-mark">Connective / Marker</span> &nbsp;|&nbsp; <span class="c-eff">Effect</span></span>
+    <ul>
+      <li><span class="c-mark">The primary cause of / reason for / trigger for</span> <span class="c-eff">high server latency</span> was <span class="c-cause">a sudden spike in traffic</span>.</li>
+      <li><span class="c-mark">One major effect / consequence / result of</span> <span class="c-cause">a sudden spike in traffic</span> is <span class="c-eff">high server latency / to overload the API</span>.</li>
+      <li><span class="c-cause">Traffic spiked unexpectedly</span> <span class="c-mark">(;) Therefore, / Consequently, / As a result, / Accordingly, / Thus, / Hence, / For this reason,</span> <span class="c-eff">server latency increased</span>.</li>
+      <li><span class="c-mark">Because / Since / As / Given that / Now that</span> <span class="c-cause">traffic has spiked</span>, <span class="c-eff">server latency is higher</span>.</li>
+      <li><span class="c-cause">A spike in traffic</span> (often) <span class="c-mark">causes / results in / leads to / triggers / produces</span> <span class="c-eff">higher server latency</span>.</li>
+      <li><span class="c-eff">Higher server latency</span> is (often) <span class="c-mark">caused by / due to / attributable to / triggered by</span> <span class="c-cause">a spike in traffic</span>.</li>
+      <li><span class="c-eff">Server latency increases</span> <span class="c-mark">because of / as a result of / owing to / on account of / through</span> <span class="c-cause">a spike in traffic</span>.</li>
+      <li><span class="c-mark">When / If / Whenever</span> <span class="c-cause">there is a sudden spike in traffic</span>, <span class="c-mark">(then)</span> <span class="c-eff">server latency rises</span>.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const _vault = (() => {
+    const _b = "Mms6eBYsMXhrc2kSay1rZWlrIGtlaWsua2Vpay9rZWlrIWtlaWsqaxRlaWs6eBYsMXtrc2kSEms6ICcqLGtlaWsrLCooPDosa2Vpayg6axRlaRJrPSEsaSQmLSwlaSgqISAsPywtaSEgLiFpKCoqPDsoKjBrZWlrPSEsaSQmLSwlaSgqISAsPywtaShpISAuIWkoKio8OygqMGsUZWkSayooPDosLWkrMGtlaWstPCxpPSZrZWlrKD09OyArPD0oKyUsaT0ma2Vpaz07IC4uLDssLWkrMGsUZWkSazwnICctLDEsLWktKD0oKyg6LGk9KCslLDprZWlrPCcgJy0sMSwtaT0oKyUsOmsUZWkSayooPDosLWkrMGtlaWstPCxpPSZrZWlrKD09OyArPD0oKyUsaT0ma2Vpaz07IC4uLDssLWkrMGsUZWkSazkmJjslMGksJyo7MDk9LC1pPDosO2k5KDo6PiY7LTprZWlrOSYmOyUwaSwnKjswOT0sLWk5KDo6PiY7LTprFGVpEmsrLCooPDosaSYva2Vpay08LGk9JmtlaWsoOmkoaTssOjwlPWkmL2tlaWsmPiAnLmk9JmsUZWkSaz0hLGkgJy8gJyA9LGklJiY5aSAnaT0hLGk6KjsgOT1rZWlrKCdpICcvICcgPSxpJSYmOWkgJ2k9ISxpOio7IDk9a2Vpaz0hLGkgJy8gJyA9LGklJiY5axRlaRJrKywqKDw6LGtlaWs6ICcqLGtlaWsoOmtlaWsuID8sJ2k9ISg9axRlaRJrID1pLjsoJz06aS88JSVpKC0kICdpKCoqLDo6a2Vpaz0hLGkoOSBpIiwwaS47KCc9OmkvPCUlaSgtJCAnaSgqKiw6OmsUFGVpazp7FiwxeGtzaRISayEgLiEsO2kqJiQ5PD0saSUmKC06a2VpayomJDk8PSxpJSYoLTprFGVpEmshKD8saSssLCdpKig8OiAnLmtlaWsqKDw6ICcuaxRlaRJrOTsmKiw6OiY7aSEsKD1pJjw9OTw9a2VpayggO2kqJiYlICcuaxRlaRJrPSEgOmtlaWshLCg9aSY8PTk8PWtlaWs7IDogJy5pOTsmKiw6OiY7aSEsKD1rFGVpEmsoOmkoaTssOjwlPWkmL2sUZWkSayomJiUgJy5pKDsqISA9LCo9PDssOmtlaWslIDg8IC1pKiYmJSAnLmsUZWkSayEoPyxpKCU6JmkrLCwnaSgvLywqPSwta2VpaygvLywqPSwtaxRlaRJrOiYvPT4oOyxpLCcuICcsLDsgJy5pOTsoKj0gKiw6a2VpayQgKjsmOiw7PyAqLDprZWlrKiYnPSggJyw7IDMoPSAmJ2sUZWkSaywxOSgnOiAmJ2kmL2kqJicnLCo9LC1pICY9aS0sPyAqLDprZWlrICY9aS0sPyAqLDprFGVpEmstPCxpPSZrZWlrJSg7LiwlMGktPCxpPSZrFGVpEmsqMCssOzosKjw7ID0waT88JScsOygrICUgPSAsOmtlaWsrJj0nLD1rFBRlaWs6exYsMXtrc2kSEmsqKDw6LC1rZWlrOyw6PCU9LC1pICdrZWlrJSwtaT0ma2Vpaz07IC4uLDssLWsUZWkSayssKig8OixrZWlrOiAnKixrZWlrKDprFGVpEmstPCxpPSZrZWlrKD09OyArPD0oKyUsaT0ma2VpayooPDosLWkrMGtlaWsrLCooPDosaSYvaxRlaRJrKiYnOiw4PCwnPSUwa2Vpaz0hLDssLyY7LGtlaWsoOmkoaTssOjwlPWtlaWs9ITw6a2VpayEsJyosaxRlaRJrJSwtaT0ma2VpayooPDosLWtlaWs7LDo8JT0sLWkgJ2tlaWs9OyAuLiw7LC1rFGVpEmsqKDw6LGkmL2tlaWs7LCg6JidpLyY7a2Vpaz07IC4uLDtpLyY7axQUNA==";
+    const _k = 73;
+    const _raw = atob(_b);
+    let _out = "";
+    for (let i = 0; i < _raw.length; i++) {
+      _out += String.fromCharCode(_raw.charCodeAt(i) ^ _k);
+    }
+    return JSON.parse(_out);
+  })();
+
+  // 45-Minute Countdown Timer with Session Lock
+  let secondsRemaining = 45 * 60;
+  let isLocked = false;
+  const timerDisplay = document.getElementById('timer-display');
+  const timerPill = document.getElementById('timer-pill');
+
+  const countdown = setInterval(() => {
+    if (secondsRemaining <= 0) {
+      clearInterval(countdown);
+      lockWorkbook();
+      return;
+    }
+    secondsRemaining--;
+    const mins = Math.floor(secondsRemaining / 60);
+    const secs = secondsRemaining % 60;
+    timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+    if (secondsRemaining <= 300 && secondsRemaining > 0) {
+      timerPill.classList.add('low');
+    }
+  }, 1000);
+
+  function lockWorkbook() {
+    isLocked = true;
+    timerDisplay.textContent = "00:00 (LOCKED)";
+    timerPill.classList.remove('low');
+    timerPill.classList.add('expired');
+    document.getElementById('lock-banner').style.display = 'block';
+    document.querySelectorAll('.lockable').forEach(el => el.disabled = true);
+    document.querySelectorAll('.lockable-btn').forEach(btn => btn.disabled = true);
+    updateGlobalScore();
+  }
+
+  // Tab switch tracker
+  let tabSwitches = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !isLocked) {
+      tabSwitches++;
+      document.getElementById('tab-count').textContent = tabSwitches;
+      document.getElementById('tab-pill').classList.add('warn');
+    }
+  });
+
+  // Disable paste, drop, and common DevTools shortcuts
+  document.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('paste', e => e.preventDefault());
+    el.addEventListener('drop', e => e.preventDefault());
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) {
+      e.preventDefault();
+    }
+  });
+
+  function normalizeText(str) {
+    return str.toLowerCase().trim().replace(/[.,;:!?]+$/g, '').replace(/\s+/g, ' ');
+  }
+
+  function evaluateElement(el) {
+    const sec = el.dataset.sec;
+    const idx = parseInt(el.dataset.idx, 10);
+    if (!sec || isNaN(idx) || !_vault[sec]) return null;
+
+    const target = _vault[sec][idx];
+    if (sec === 's1_ex1') {
+      return el.value === target;
+    }
+    const val = normalizeText(el.value);
+    if (!val) return false;
+
+    if (sec === 's2_ex1') {
+      return target.some(kw => val.includes(normalizeText(kw)));
+    }
+    return target.map(s => normalizeText(s)).includes(val);
+  }
+
+  function updateSectionBanner(selector, bannerId) {
+    const container = document.querySelector(selector);
+    let total = 0;
+    let correct = 0;
+    let attempted = 0;
+
+    container.querySelectorAll('[data-sec]').forEach(el => {
+      total++;
+      const hasVal = el.value.trim().length > 0;
+      if (hasVal) attempted++;
+      if (evaluateElement(el) === true) correct++;
+    });
+
+    const banner = document.getElementById(bannerId);
+    if (attempted === 0) {
+      banner.className = 'banner';
+      banner.textContent = '';
+      return;
+    }
+    banner.className = 'banner';
+    if (correct === total) {
+      banner.textContent = `Score: ${correct} / ${total} — All items correct!`;
+      banner.classList.add('pass');
+    } else {
+      banner.textContent = `Score: ${correct} / ${total}`;
+      banner.classList.add('warn');
+    }
+  }
+
+  function updateGlobalScore() {
+    let score = 0;
+    document.querySelectorAll('[data-sec]').forEach(el => {
+      if (evaluateElement(el) === true) score++;
+    });
+    document.getElementById('total-score').textContent = score;
+    return score;
+  }
+
+  // Instant grading listener for all Stage 1 & Stage 2 auto-graded fields
+  const sectionMap = {
+    's1_ex1': ['#s1-ex1', 'fb-s1-ex1'],
+    's1_ex2': ['#s1-ex2', 'fb-s1-ex2'],
+    's2_ex1': ['#s2-ex1', 'fb-s2-ex1'],
+    's2_ex2': ['#s2-ex2', 'fb-s2-ex2']
+  };
+
+  document.querySelectorAll('[data-sec]').forEach(el => {
+    const handler = () => {
+      if (isLocked) return;
+      el.classList.remove('valid', 'invalid');
+      const val = el.value.trim();
+      if (val.length > 0) {
+        if (evaluateElement(el) === true) {
+          el.classList.add('valid');
+        } else {
+          el.classList.add('invalid');
+        }
+      }
+      const sec = el.dataset.sec;
+      if (sectionMap[sec]) {
+        updateSectionBanner(sectionMap[sec][0], sectionMap[sec][1]);
+      }
+      updateGlobalScore();
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+
+  function resetSection(selector, bannerId) {
+    if (isLocked) return;
+    const container = document.querySelector(selector);
+    container.querySelectorAll('select, input, textarea').forEach(el => {
+      el.value = '';
+      el.classList.remove('valid', 'invalid');
+    });
+    const banner = document.getElementById(bannerId);
+    banner.className = 'banner';
+    banner.textContent = '';
+    updateGlobalScore();
+  }
+
+  // Live word & connective detector for open writing tasks (Stage 2 Ex 3 & Stage 3)
+  const connectiveList = [
+    'because of', 'because', 'since', 'as a result of', 'as a result',
+    'consequently', 'therefore', 'thus', 'hence', 'accordingly',
+    'due to', 'attributable to', 'owing to', 'caused by', 'triggered by',
+    'causes', 'caused', 'cause', 'results in', 'resulted in', 'result in',
+    'leads to', 'led to', 'lead to', 'triggers', 'triggered', 'trigger',
+    'cause of', 'reason for', 'trigger for'
+  ];
+
+  function attachWriterTracker(textareaId, feedbackId) {
+    const ta = document.getElementById(textareaId);
+    const fb = document.getElementById(feedbackId);
+    ta.addEventListener('input', () => {
+      const raw = ta.value.trim();
+      const words = raw ? raw.split(/\s+/).filter(Boolean).length : 0;
+      const lower = raw.toLowerCase();
+      const found = connectiveList.filter(c => new RegExp(`\\b${c.replace(/\s+/g, '\\s+')}\\b`, 'i').test(lower));
+      const uniqueFound = [...new Set(found)];
+      fb.textContent = `Words: ${words} | Cause-effect connectives detected: ${uniqueFound.length ? uniqueFound.join(', ') : 'none yet'}`;
+      if (uniqueFound.length >= 2 && words >= 20) {
+        fb.className = 'feedback ok';
+      } else {
+        fb.className = 'feedback';
+      }
+    });
+  }
+
+  attachWriterTracker('s2-ex3-text', 'fb-s2-ex3');
+  attachWriterTracker('s3-task1-text', 'fb-s3-task1');
+  attachWriterTracker('s3-task3-text', 'fb-s3-task3');
+
+  // Stage 4 instant structural validator
+  const s4Rules = [
+    { id: 's4-note-trigger', fbId: 'fb-s4-note-trigger', type: 'note', minWords: 3, errMsg: 'Write at least 3 words describing the initial trigger.' },
+    { id: 's4-note-effect', fbId: 'fb-s4-note-effect', type: 'note', minWords: 3, errMsg: 'Write at least 3 words describing the primary effect.' },
+    { id: 's4-note-loop', fbId: 'fb-s4-note-loop', type: 'note', minWords: 3, errMsg: 'Write at least 3 words describing the feedback loop.' },
+    {
+      id: 's4-sent-1', fbId: 'fb-s4-sent-1', type: 'sentence',
+      patterns: [/\b(was|were|is|are)\s+(caused|triggered)\s+by\b/i, /\b(was|were|is|are)\s+attributable\s+to\b/i, /\bdue\s+to\b/i, /\bbecause\s+of\b/i],
+      okMsg: 'Valid Effect-First marker detected.',
+      errMsg: 'Include a passive marker or preposition (e.g., "was caused by", "was attributable to", "due to", "because of") and end with a period.'
+    },
+    {
+      id: 's4-sent-2', fbId: 'fb-s4-sent-2', type: 'sentence',
+      patterns: [/(;|,|\.)\s*(consequently|therefore|as a result|thus|hence)\b/i],
+      okMsg: 'Valid Cause-First transition adverb detected.',
+      errMsg: 'Connect two clauses using a semicolon or period followed by a transition adverb (e.g., "; consequently," or ". As a result,") and end with a period.'
+    },
+    {
+      id: 's4-sent-3', fbId: 'fb-s4-sent-3', type: 'sentence',
+      patterns: [/\b(led|leads|lead)\s+to\b/i, /\b(resulted|results|result)\s+in\b/i, /\b(triggered|triggers|trigger)\b/i, /\b(caused|causes|cause)\b/i],
+      rejectPatterns: [/\b(was|were|is|are)\s+(caused|triggered)\s+by\b/i, /\bbecause\s+of\b/i],
+      okMsg: 'Valid Active Causal Verb detected.',
+      errMsg: 'Use an active causal verb (e.g., "led to", "resulted in", "triggered", "caused") without passive voice, and end with a period.'
+    }
+  ];
+
+  function countWords(str) {
+    return str.trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  function evaluateS4Rule(rule) {
+    const el = document.getElementById(rule.id);
+    const fb = document.getElementById(rule.fbId);
+    const val = el.value.trim();
+
+    el.classList.remove('valid', 'invalid');
+    fb.classList.remove('ok', 'err');
+
+    if (!val) {
+      fb.textContent = '';
+      return false;
+    }
+
+    let isValid = false;
+    if (rule.type === 'note') {
+      isValid = countWords(val) >= rule.minWords;
+      fb.textContent = isValid ? 'Note recorded.' : rule.errMsg;
+    } else {
+      const hasMinWords = countWords(val) >= 6;
+      const endsWithPunctuation = /[.!?]$/.test(val);
+      const matchesPattern = rule.patterns.some(rx => rx.test(val));
+      const hitsRejected = rule.rejectPatterns ? rule.rejectPatterns.some(rx => rx.test(val)) : false;
+      isValid = hasMinWords && endsWithPunctuation && matchesPattern && !hitsRejected;
+      fb.textContent = isValid ? rule.okMsg : rule.errMsg;
+    }
+
+    if (isValid) {
+      el.classList.add('valid');
+      fb.classList.add('ok');
+    } else {
+      el.classList.add('invalid');
+      fb.classList.add('err');
+    }
+    return isValid;
+  }
+
+  function validateStage4() {
+    if (isLocked) return;
+    let passed = 0;
+    let attempted = 0;
+    s4Rules.forEach(rule => {
+      const val = document.getElementById(rule.id).value.trim();
+      if (val) attempted++;
+      if (evaluateS4Rule(rule)) passed++;
+    });
+
+    const banner = document.getElementById('s4-banner');
+    if (attempted === 0) {
+      banner.className = 'banner';
+      banner.textContent = '';
+      return;
+    }
+    banner.className = 'banner';
+    if (passed === s4Rules.length) {
+      banner.textContent = 'All 6 Stage 4 items meet the structural requirements! Ready for instructor review.';
+      banner.classList.add('pass');
+    } else {
+      banner.textContent = `${passed} of ${s4Rules.length} Stage 4 items valid.`;
+      banner.classList.add('warn');
+    }
+  }
+
+  s4Rules.forEach(rule => {
+    document.getElementById(rule.id).addEventListener('input', validateStage4);
+  });
+
+  function resetStage4() {
+    if (isLocked) return;
+    s4Rules.forEach(rule => {
+      const el = document.getElementById(rule.id);
+      const fb = document.getElementById(rule.fbId);
+      el.value = '';
+      el.classList.remove('valid', 'invalid');
+      fb.textContent = '';
+      fb.classList.remove('ok', 'err');
+    });
+    const banner = document.getElementById('s4-banner');
+    banner.className = 'banner';
+    banner.textContent = '';
+  }
+
+  // Export student submission as a clean .txt file
+  function exportSubmission() {
+    const score = updateGlobalScore();
+    const name = document.getElementById('student-name').value.trim() || 'Unnamed Student';
+    const group = document.getElementById('student-group').value.trim() || 'No Group';
+    const timestamp = new Date().toLocaleString();
+    const timeStatus = isLocked ? '00:00 (Auto-Locked on Timeout)' : timerDisplay.textContent;
+
+    let report = [];
+    report.push('====================================================================');
+    report.push('UNIT 9 (IT & COMPUTING ENGLISH): CAUSE AND EFFECT — SUBMISSION REPORT');
+    report.push('====================================================================');
+    report.push(`Student Name   : ${name}`);
+    report.push(`Group          : ${group}`);
+    report.push(`Submitted      : ${timestamp}`);
+    report.push(`Time Remaining : ${timeStatus}`);
+    report.push(`Auto Score     : ${score} / 33`);
+    report.push(`Tab Switches   : ${tabSwitches}`);
+    report.push('====================================================================\n');
+
+    report.push('--- STAGE 1: EXERCISE 1 (MATCHING) ---');
+    document.querySelectorAll('#s1-ex1 .match-row').forEach(row => {
+      const prompt = row.querySelector('span').textContent.trim();
+      const sel = row.querySelector('select');
+      const chosen = sel.value ? sel.options[sel.selectedIndex].text : '[No selection]';
+      report.push(`${prompt} -> ${chosen}`);
+    });
+    report.push('');
+
+    report.push('--- STAGE 1: EXERCISE 2 (SENTENCE TRANSFORMATION) ---');
+    document.querySelectorAll('#s1-ex2 .transform-item').forEach((item, idx) => {
+      const inputs = item.querySelectorAll('input');
+      const letter = String.fromCharCode(97 + idx);
+      report.push(`${letter}. [Box 1: ${inputs[0].value || '---'}] | [Box 2: ${inputs[1].value || '---'}]`);
+    });
+    report.push('');
+
+    report.push('--- STAGE 2: EXERCISE 1 (TABLE 1: INFRASTRUCTURE CASCADES) ---');
+    document.querySelectorAll('#s2-ex1 tbody tr').forEach((tr, rIdx) => {
+      if (rIdx === 0) return;
+      const tas = tr.querySelectorAll('textarea');
+      if (rIdx === 3) {
+        report.push(`Row 4 -> Marker: ${tas[0].value || '---'} | Effect: ${tas[1].value || '---'}`);
+      } else {
+        report.push(`Row ${rIdx + 1} -> Cause: ${tas[0].value || '---'} | Marker: ${tas[1].value || '---'} | Effect: ${tas[2].value || '---'}`);
+      }
+    });
+    report.push('');
+
+    report.push('--- STAGE 2: EXERCISE 2 (SAAS PRODUCTION OUTAGES) ---');
+    document.querySelectorAll('#s2-ex2 input').forEach((inp, idx) => {
+      report.push(`(${idx + 1}) ${inp.value || '---'}`);
+    });
+    report.push('');
+
+    report.push('--- STAGE 2: EXERCISE 3 (2026 SECURITY INCIDENTS SUMMARY) ---');
+    report.push(document.getElementById('s2-ex3-text').value.trim() || '[No response]');
+    report.push('');
+
+    report.push('--- STAGE 3: TECHNICAL DEBT & SPECIALIZATION ---');
+    report.push('Tasks 1 & 2 (Technical Debt Analysis):');
+    report.push(document.getElementById('s3-task1-text').value.trim() || '[No response]');
+    report.push('\nTask 3 (IT Specialization):');
+    report.push(document.getElementById('s3-task3-text').value.trim() || '[No response]');
+    report.push('');
+
+    report.push('--- STAGE 4: LIVE AUDIO ANALYSIS & STRUCTURAL TRANSFORMATION ---');
+    report.push(`Task 1.1 Initial Trigger : ${document.getElementById('s4-note-trigger').value.trim() || '[No response]'}`);
+    report.push(`Task 1.2 Primary Effect  : ${document.getElementById('s4-note-effect').value.trim() || '[No response]'}`);
+    report.push(`Task 1.3 Feedback Loop   : ${document.getElementById('s4-note-loop').value.trim() || '[No response]'}`);
+    report.push(`\nTask 2.1 Effect-First    : ${document.getElementById('s4-sent-1').value.trim() || '[No response]'}`);
+    report.push(`Task 2.2 Cause-First     : ${document.getElementById('s4-sent-2').value.trim() || '[No response]'}`);
+    report.push(`Task 2.3 Active Verb     : ${document.getElementById('s4-sent-3').value.trim() || '[No response]'}`);
+
+    const blob = new Blob([report.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeName = name.replace(/[^a-z0-9]/gi, '_');
+    a.href = url;
+    a.download = `Unit9_Submission_${safeName}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
